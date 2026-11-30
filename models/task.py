@@ -13,8 +13,25 @@ class Task:
     completed: bool
 
     def to_dict(self):
-        return asdict(self)
+        data = {
+            "id": self.id,
+            "title": self.title,
+            "description": self.description,
+            "due_date": self.due_date.isoformat()
+            if self.due_date else None,
+            "category": self.category,
+            "priority": self.priority,
+            "completed": self.completed
+        }
+        return data
 
     @staticmethod
     def from_dict(data):
+        data = data.copy()
+
+        if data.get("due_date"):
+            data["due_date"] = datetime.fromisoformat(
+                data["due_date"]
+            )
+
         return Task(**data)

@@ -12,7 +12,8 @@ class TaskFactory:
         description,
         due_date,
         category,
-        priority
+        priority,
+        completed
     ):
         return Task(
             id=task_id,
@@ -20,5 +21,6 @@ class TaskFactory:
             description=description,
             due_date=due_date,
             category=category,
-            priority=priority
+            priority=priority,
+            completed=completed
         )

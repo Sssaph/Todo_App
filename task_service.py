@@ -13,7 +13,7 @@ class TaskService:
         return self.repository.get_all()
 
     def add_task(self, title, description="", due_date=datetime.now(),
-                 category="Other", priority="Medium"):
+                 category="Other", priority="Medium", completed=False):
         if not title.strip():
             raise ValueError("Task title cannot be empty!")
 
@@ -26,7 +26,7 @@ class TaskService:
 
         task = TaskFactory.create_task(
             task_id, title, description,
-            due_date, category, priority
+            due_date, category, priority, completed
         )
 
         tasks.append(task.to_dict())
@@ -40,6 +40,6 @@ class TaskService:
         ]
 
         if len(updated) == len(tasks):
-            raise ValueError("Nie znaleziono zadania.")
+            raise ValueError("Task not found")
 
         self.repository.save_all(updated)
